@@ -1,0 +1,60 @@
+dmjcb@dmjcb:~/Documents$ mkdir l4d2_server
+dmjcb@dmjcb:~/Documents$ sudo nano Dockerfile
+[sudo] dmjcb 的密码： 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  GNU nano 6.2                                           Dockerfile *                                                   
+# syntax=docker/dockerfile:1.7
+
+ARG DEBIAN_IMAGE=debian:12-slim
+
+FROM ${DEBIAN_IMAGE} AS server-data
+
+COPY . /source
+
+# 兼容旧安装目录中资源位于外层、srcds_run 位于同名内层目录的情况。
+RUN set -eux; \
+    mkdir -p /normalized; \
+    cp -a /source/. /normalized/; \
+    if [ ! -f /normalized/srcds_run ] && [ -f /normalized/l4d2_server_linux/srcds_run ]; then \
+      cp -a /normalized/l4d2_server_linux/. /normalized/; \
+      rm -rf /normalized/l4d2_server_linux; \
+    fi; \
+    test -f /normalized/srcds_run; \
+    test -f /normalized/srcds_linux; \
+    test -d /normalized/left4dead2; \
+    chmod 0755 /normalized/srcds_run /normalized/srcds_linux
+
+FROM ${DEBIAN_IMAGE}
+
+ARG SOURCEMOD_BRANCH=1.12
+ARG METAMOD_BRANCH=1.12
+
+
+^G 帮助        ^O 写入        ^W 搜索        ^K 剪切        ^T 执行命令    ^C 位置        M-U 撤销       M-A 设置标记
+^X 离开        ^R 读档        ^\ 替换        ^U 粘贴        ^J 对齐        ^/ 跳行        M-E 重做       M-6 复制
